@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مبرمجي ذكاء المستقبل</title>
+<meta name="claude:search" content="عرض تقديمي عربي ثلاثي الأبعاد لدورة مدرسية عن الذكاء الاصطناعي. يتنقل بين شرائح الواقع الافتراضي وتعلم الآلة والرؤية الحاسوبية والسيارات الذكية، وفيه محاكي لبرمجة سيارة واختبار قصير.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+[hidden]{display:none!important}
+/* Layout: full-screen deck, text panel on the right, live 3D stage on the left. Single dark look on purpose. */
+:root{--bg:#171243;--bg2:#2a1f6b;--panel:#211a58;--line:#4a3fa0;--fg:#f6f3ff;--muted:#c3bbf0;--sun:#ffd23f;--coral:#ff6f91;--aqua:#3ee6d0;--ink:#1b1446;
+--display:"Baloo Bhaijaan 2","Tajawal",system-ui,sans-serif;--body:"Tajawal",system-ui,sans-serif;color-scheme:dark}
+html,body{height:100%}
+body{background:radial-gradient(120% 90% at 20% 20%,var(--bg2),var(--bg) 65%);color:var(--fg);font:500 clamp(15px,1.35vw,21px)/1.7 var(--body);overflow:hidden}
+*{box-sizing:border-box}
+#app{direction:rtl;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:inherit}
+main{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:16px;min-height:0}
+#panel{overflow-y:auto;min-height:0;min-width:0;display:flex;flex-direction:column;padding:24px 8px}
+.slide{margin-block:auto;display:flex;flex-direction:column;gap:14px}
+.slide>*{margin:0}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,80px);color:var(--sun)}
+h2{font-size:clamp(28px,3.4vw,54px)}
+.tag{align-self:flex-start;background:var(--coral);color:var(--ink);font-weight:700;border-radius:99px;padding:2px 16px;font-size:.85em}
+ul{padding:0 20px 0 0;display:flex;flex-direction:column;gap:6px}
+li::marker{color:var(--aqua)}
+b{color:var(--aqua)}
+.people{display:grid;gap:8px;border-top:2px dashed var(--line);padding-top:14px}
+.people div{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.people span{color:var(--muted);min-width:9em}
+.people strong{font-family:var(--display);font-size:1.2em}
+button{font:700 .95em var(--body);color:var(--fg);background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:8px 16px;cursor:pointer;transition:transform .12s,border-color .12s}
+button:hover{border-color:var(--aqua);transform:translateY(-2px)}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button.main{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+button:disabled{opacity:.45;cursor:default;transform:none}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.topics{display:grid;gap:10px}
+.topics button{text-align:right;display:flex;gap:14px;align-items:center;font-size:1.1em}
+.topics i{font:800 1.5em var(--display);font-style:normal;color:var(--sun);min-width:1.2em}
+.say{background:var(--panel);border-radius:14px;padding:10px 16px;min-height:3em}
+#program{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;border:2px dashed var(--line);border-radius:14px;padding:8px}
+#program span{background:var(--aqua);color:var(--ink);border-radius:8px;padding:0 10px;font-weight:700}
+#program span.on{background:var(--sun)}
+pre{direction:ltr;text-align:left;margin:0;background:#0f0b30;border-radius:12px;padding:8px 14px;font:14px/1.6 ui-monospace,monospace;max-height:8.5em;overflow:auto;color:var(--aqua)}
+.opts{display:grid;gap:8px}
+.opts button{text-align:right}
+.opts .good{background:var(--aqua);color:var(--ink);border-color:var(--aqua)}
+.opts .bad{background:var(--coral);color:var(--ink);border-color:var(--coral)}
+#stage{position:relative;min-height:0;min-width:0;touch-action:none;cursor:grab}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.box{position:absolute;border:3px solid var(--sun);border-radius:6px}
+.box em{position:absolute;bottom:100%;right:-3px;background:var(--sun);color:var(--ink);font:700 14px var(--body);padding:0 8px;white-space:nowrap;border-radius:6px 6px 0 0}
+#nogl{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--muted);padding:20px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 14px}
+nav{display:flex;gap:10px;align-items:center;justify-content:center;min-width:0;flex-wrap:wrap}
+#tabs{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+#tabs button{font-size:.7em;padding:2px 9px;border-radius:99px}
+#tabs button[aria-current="true"]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+#count{color:var(--muted);direction:ltr;white-space:nowrap}
+#swatch{height:80px;border-radius:14px;display:grid;place-content:center;font-weight:700;direction:ltr}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px}
+.ctl{display:grid;grid-template-columns:8em minmax(0,1fr) 3em;gap:8px;align-items:center}
+.ctl input{width:100%;accent-color:var(--sun)}
+label.check{display:flex;gap:6px;align-items:center}
+input[type=color]{width:48px;height:36px;border:0;background:none;padding:0}
+ol{padding:0 22px 0 0;margin:0}
+#lab{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:14px;cursor:crosshair;touch-action:none;background:#000}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px}
+.gal figure,.pic{margin:0;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:8px;text-align:center;font-size:.82em;line-height:1.5}
+.gal svg{stroke:var(--aqua);width:100%;height:64px;margin-bottom:4px}
+.pic svg{width:100%;height:auto;max-height:190px;display:block}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.85em}
+.cmp div{border-radius:12px;padding:8px 12px;border:2px solid var(--coral)}
+.cmp div+div{border-color:var(--aqua)}
+@media (max-width:760px){
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:38% minmax(0,1fr);gap:0}
+ #stage{order:-1}
+ #full,#tabs{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+ <main>
+  <section id="panel" aria-live="polite"></section>
+  <div id="stage"><div id="labels"></div></div>
+ </main>
+ <footer>
+  <button id="prev">السابق</button>
+  <nav><div id="tabs"></div><span id="count"></span></nav>
+  <div class="row"><button id="full">ملء الشاشة</button><button id="next" class="main">التالي</button></div>
+ </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s), panel=$('#panel'), stage=$('#stage'), labels=$('#labels');
+const C={sun:0xffd23f,coral:0xff6f91,aqua:0x3ee6d0,violet:0x7c6cf0,white:0xf6f3ff,dark:0x1b1446};
+let T=window.THREE, renderer, scene, camera, world, tick=null, glOK=false;
+let rotY=0, tiltX=0, dragging=false, spin=true;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+try{
+ renderer=new T.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ stage.prepend(renderer.domElement);
+ scene=new T.Scene();
+ camera=new T.PerspectiveCamera(42,1,.1,200);
+ scene.add(new T.HemisphereLight(0xffffff,0x3a2a80,.95));
+ const d=new T.DirectionalLight(0xffffff,.6); d.position.set(4,8,6); scene.add(d);
+ const n=600,p=new Float32Array(n*3);
+ for(let i=0;i<n*3;i++)p[i]=(Math.random()-.5)*60;
+ const g=new T.BufferGeometry(); g.setAttribute('position',new T.BufferAttribute(p,3));
+ scene.add(new T.Points(g,new T.PointsMaterial({color:C.muted||0xc3bbf0,size:.08})));
+ glOK=true;
+}catch(e){
+ stage.insertAdjacentHTML('beforeend','<div id="nogl">المجسمات ما ظهرت. تأكدي من الإنترنت وحدّثي الصفحة.</div>');
+}
+
+/* ---------- shapes ---------- */
+const mat=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.1},o));
+function mesh(geo,c,x,y,z,parent,o){const m=new T.Mesh(geo,mat(c,o));m.position.set(x||0,y||0,z||0);(parent||world).add(m);return m}
+const box=(w,h,d,c,x,y,z,p,o)=>mesh(new T.BoxGeometry(w,h,d),c,x,y,z,p,o);
+const ball=(r,c,x,y,z,p,o)=>mesh(new T.SphereGeometry(r,24,18),c,x,y,z,p,o);
+const cyl=(a,b,h,c,x,y,z,p,o)=>mesh(new T.CylinderGeometry(a,b,h,28),c,x,y,z,p,o);
+function line(a,b,c,op,p){const g=new T.BufferGeometry().setFromPoints([a,b]);const l=new T.Line(g,new T.LineBasicMaterial({color:c,transparent:true,opacity:op||1}));(p||world).add(l);return l}
+
+function car(parent){
+ const g=new T.Group(); (parent||world).add(g);
+ box(.8,.28,1.3,C.coral,0,.3,0,g);
+ box(.66,.26,.62,C.white,0,.56,.1,g);
+ box(.6,.18,.04,C.dark,0,.58,-.22,g);
+ [[-.45,-.42],[.45,-.42],[-.45,.42],[.45,.42]].forEach(([x,z])=>{cyl(.19,.19,.14,C.dark,x,.19,z,g).rotation.z=Math.PI/2;cyl(.08,.08,.16,C.sun,x,.19,z,g).rotation.z=Math.PI/2});
+ ball(.08,C.sun,-.24,.32,-.67,g,{emissive:0xaa8800});ball(.08,C.sun,.24,.32,-.67,g,{emissive:0xaa8800});
+ cyl(.1,.13,.12,C.aqua,0,.76,.1,g,{emissive:0x116655});
+ return g;
+}
+
+function brain(){
+ const pts=[],n=90;
+ for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),a=i*2.39996;pts.push(new T.Vector3(Math.cos(a)*r*2.4,y*2.4,Math.sin(a)*r*2.4))}
+ pts.forEach((p,i)=>ball(i%7?.07:.14,[C.aqua,C.coral,C.sun][i%3],p.x,p.y,p.z,null,{emissive:[0x0f5a50,0x662030,0x665010][i%3]}));
+ pts.forEach((p,i)=>pts.forEach((q,j)=>{if(j>i&&p.distanceTo(q)<1.05)line(p,q,C.violet,.8)}));
+ ball(.8,C.violet,0,0,0,null,{wireframe:true});
+ tick=t=>world.children[world.children.length-1].rotation.y=-t;
+}
+
+/* themed 3D models */
+function coder(){
+ const g=new T.Group();world.add(g);g.position.x=-.25;
+ cyl(3.7,3.7,.12,C.violet,0,-1.45,0,g);
+ const r=new T.Group();g.add(r);r.position.set(-1.8,-.1,0);
+ box(1.1,1.2,.75,C.aqua,0,0,0,r);box(.5,.3,.05,C.dark,0,.1,.4,r);ball(.07,C.sun,0,.1,.44,r,{emissive:0xaa8800});
+ const head=new T.Group();r.add(head);head.position.y=1.15;
+ box(1,.8,.8,C.white,0,0,0,head);box(.8,.4,.04,C.dark,0,.02,.41,head);
+ [-.2,.2].forEach(x=>ball(.09,C.sun,x,.02,.44,head,{emissive:0xaa8800}));
+ cyl(.03,.03,.35,C.white,0,.58,0,head);const ant=ball(.1,C.coral,0,.8,0,head,{emissive:0x662030});
+ box(.3,.7,.3,C.white,-.28,-.95,0,r);box(.3,.7,.3,C.white,.28,-.95,0,r);
+ const typing=box(1.35,.2,.2,C.white,1.225,.1,.15,r);box(.22,.9,.22,C.white,-.7,-.1,0,r);
+ const sc=new T.Group();g.add(sc);sc.position.set(1.6,.3,0);
+ box(2.65,1.85,.08,C.violet,0,0,-.05,sc);box(2.5,1.7,.1,C.dark,0,0,.01,sc);
+ cyl(.08,.08,.85,C.white,0,-1.27,0,sc);cyl(.5,.5,.08,C.white,0,-1.68,0,sc);
+ const rows=[];[1.6,1.1,1.8,.9,1.4,1.0].forEach((w,i)=>[.07,-.07].forEach(z=>rows.push(box(w,.12,.02,[C.aqua,C.sun,C.coral][i%3],-1.1+w/2,.65-i*.25,z,sc,{emissive:[0x116655,0x776000,0x662030][i%3]}))));
+ const fl=[0,1,2,3].map(i=>mesh(new T.OctahedronGeometry(.16),[C.sun,C.aqua,C.coral,C.white][i],-.2+i*.9,1.55+(i%2)*.3,0,g));
+ tick=t=>{head.rotation.y=Math.sin(t*.8)*.3;ant.scale.setScalar(1+.3*Math.sin(t*4));typing.position.y=.1+Math.sin(t*9)*.04;
+  rows.forEach((m,i)=>m.scale.x=.65+.35*Math.abs(Math.sin(t*1.4+i)));fl.forEach((m,i)=>{m.position.y=1.55+(i%2)*.3+Math.sin(t*1.6+i)*.15;m.rotation.y=t*2})};
+}
+function chip(){
+ const g=new T.Group();world.add(g);g.rotation.x=-.9;
+ box(2.6,.3,2.6,C.dark,0,0,0,g,{metalness:.5});box(1.5,.12,1.5,C.sun,0,.2,0,g,{emissive:0x776000});box(.8,.06,.8,C.aqua,0,.28,0,g,{emissive:0x116655});
+ for(let i=0;i<6;i++){const x=-1+i*.4;[-1,1].forEach(d=>{box(.14,.1,.45,C.white,x,0,d*1.5,g);box(.45,.1,.14,C.white,d*1.5,0,x,g)})}
+ const ring=mesh(new T.TorusGeometry(2.3,.04,8,64),C.aqua,0,0,0,g,{emissive:C.aqua});ring.rotation.x=Math.PI/2;
+ const orbs=[0,1,2].map(i=>ball(.14,[C.coral,C.sun,C.white][i],0,0,0,g,{emissive:[0x662030,0x776000,0x555555][i]}));
+ tick=t=>{g.position.y=Math.sin(t*1.4)*.12;orbs.forEach((o,i)=>{const a=t*.8+i*2.09;o.position.set(Math.cos(a)*2.3,0,Math.sin(a)*2.3)})};
+}
+function eye(){
+ const g=new T.Group();world.add(g);
+ ball(1.5,C.white,0,0,0,g);
+ const ir=new T.Group();g.add(ir);
+ ball(.85,C.aqua,0,0,1,ir,{emissive:0x0f5a50});ball(.42,C.dark,0,0,1.52,ir);ball(.12,C.white,.18,.2,1.9,ir);
+ [[-1,1],[1,1],[-1,-1],[1,-1]].forEach(([x,y])=>{box(.7,.1,.1,C.sun,x*1.95,y*2.3,0,g,{emissive:0x776000});box(.1,.7,.1,C.sun,x*2.3,y*1.95,0,g,{emissive:0x776000})});
+ tick=t=>{ir.rotation.y=Math.sin(t*.9)*.5;ir.rotation.x=Math.sin(t*1.3)*.25};
+}
+function shield(){
+ const sh=new T.Shape();sh.moveTo(-1.4,1.5);sh.lineTo(1.4,1.5);sh.lineTo(1.4,.1);sh.quadraticCurveTo(1.3,-1.1,0,-1.9);sh.quadraticCurveTo(-1.3,-1.1,-1.4,.1);sh.lineTo(-1.4,1.5);
+ const g=new T.Group();world.add(g);
+ mesh(new T.ExtrudeGeometry(sh,{depth:.4,bevelEnabled:true,bevelSize:.08,bevelThickness:.08,bevelSegments:2}),C.aqua,0,0,-.2,g);
+ box(1,.75,.3,C.sun,0,-.2,.45,g);mesh(new T.TorusGeometry(.32,.08,10,24,Math.PI),C.white,0,.18,.45,g);ball(.1,C.dark,0,-.2,.62,g);
+ tick=t=>g.position.y=Math.sin(t*1.4)*.12;
+}
+function arm(){
+ const g=new T.Group();world.add(g);
+ cyl(1.3,1.5,.4,C.violet,0,-1.6,0,g);box(.5,.5,.5,C.sun,2,-1.3,.6,g);
+ const j1=new T.Group();g.add(j1);j1.position.y=-1.4;box(.4,1.7,.4,C.aqua,0,.8,0,j1);ball(.3,C.white,0,0,0,j1);
+ const j2=new T.Group();j1.add(j2);j2.position.y=1.6;box(.34,1.5,.34,C.coral,0,.7,0,j2);ball(.25,C.white,0,0,0,j2);
+ const j3=new T.Group();j2.add(j3);j3.position.y=1.45;box(.8,.16,.25,C.white,0,0,0,j3);box(.14,.5,.2,C.sun,-.33,-.3,0,j3);box(.14,.5,.2,C.sun,.33,-.3,0,j3);
+ tick=t=>{j1.rotation.z=Math.sin(t*.9)*.45;j2.rotation.z=.9+Math.sin(t*1.3)*.4;j3.rotation.z=-j1.rotation.z-j2.rotation.z+.3};
+}
+function topics(){
+ const items=[new T.IcosahedronGeometry(.75),new T.OctahedronGeometry(.85),new T.TorusGeometry(.6,.25,16,40),new T.BoxGeometry(1.1,1.1,1.1)];
+ const m=items.map((g,i)=>mesh(g,[C.aqua,C.coral,C.sun,C.violet][i],i%2?-1.4:1.4,i<2?1.3:-1.3,0,null,{flatShading:true}));
+ tick=t=>m.forEach((x,i)=>{x.rotation.set(t*.6+i,t*.8,0);x.position.y=(i<2?1.3:-1.3)+Math.sin(t*1.5+i)*.18});
+}
+function headset(){
+ const g=new T.Group();world.add(g);
+ box(3.4,1.7,1.3,C.white,0,0,0,g);
+ box(3.1,1.4,.12,C.dark,0,0,.68,g,{metalness:.6,roughness:.2});
+ [-.75,.75].forEach(x=>{mesh(new T.TorusGeometry(.42,.09,14,36),C.aqua,x,0,.78,g,{emissive:0x116655});ball(.16,C.sun,x,0,.76,g,{emissive:0x776000})});
+ const s=mesh(new T.TorusGeometry(1.75,.16,12,60,Math.PI),C.coral,0,0,-.6,g);s.rotation.x=-Math.PI/2;
+ const orbit=[0,1,2,3,4,5].map(i=>mesh(new T.OctahedronGeometry(.22),i%2?C.sun:C.aqua,0,0,0));
+ g.scale.setScalar(.95);
+ tick=t=>{g.position.y=Math.sin(t*1.4)*.15;orbit.forEach((o,i)=>{const a=t*.7+i*Math.PI/3;o.position.set(Math.cos(a)*3,Math.sin(a*2)*.9,Math.sin(a)*3);o.rotation.y=t*2})};
+}
+
+/* machine learning: nearest neighbours */
+const train=[];let guess=null,links=[];
+function fruit(kind,p){
+ const g=new T.Group();world.add(g);g.position.copy(p);
+ if(kind===0){ball(.24,C.coral,0,0,0,g);cyl(.025,.025,.18,0x7ad35a,0,.3,0,g)}
+ else if(kind===1){const b=mesh(new T.TorusGeometry(.26,.1,12,24,Math.PI*.8),C.sun,0,.1,0,g);b.rotation.z=Math.PI*1.1}
+ else{mesh(new T.IcosahedronGeometry(.3),C.white,0,0,0,g,{flatShading:true})}
+ return g;
+}
+function ml(){
+ train.length=0;guess=null;links=[];
+ box(5.6,.08,3.8,C.violet,0,-1.6,0,null,{transparent:true,opacity:.35});
+ const r=()=>Math.random()-.5;
+ for(let i=0;i<14;i++){const k=i%2;const p=new T.Vector3((k?1.5:-1.5)+r()*1.6,(k?-.3:.4)+r()*1.6,r()*2);train.push({k,p});fruit(k,p)}
+ tick=t=>{if(guess)guess.rotation.y=t*2};
+}
+function classify(){
+ if(!glOK)return say('المجسمات غير متاحة على هذا الجهاز.');
+ if(guess)world.remove(guess);links.forEach(l=>world.remove(l));
+ const p=new T.Vector3((Math.random()-.5)*4,(Math.random()-.5)*2,(Math.random()-.5)*2);
+ guess=fruit(2,p);
+ const near=train.slice().sort((a,b)=>a.p.distanceTo(p)-b.p.distanceTo(p)).slice(0,3);
+ links=near.map(n=>line(p,n.p,C.white,1));
+ const apples=near.filter(n=>n.k===0).length;
+ say('أقرب ٣ أمثلة: '+apples+' تفاح و'+(3-apples)+' موز، إذن الآلة تقول: <b>'+(apples>1?'تفاحة':'موزة')+'</b>');
+}
+
+/* computer vision */
+let targets=[],seeing=false;
+function cv(){
+ seeing=false;targets=[];
+ box(6,.1,3.4,C.violet,0,-1.3,0);
+ const add=(name,x,build)=>{const g=new T.Group();world.add(g);g.position.set(x,-1.25,0);build(g);targets.push({g,name})};
+ add('سيارة ٩٨٪',-2,g=>{car(g).rotation.y=Math.PI/3});
+ add('شخص ٩٥٪',0,g=>{cyl(.22,.42,1.2,C.aqua,0,.6,0,g);ball(.33,0xf2b98f,0,1.55,0,g)});
+ add('إشارة مرور ٩٣٪',2,g=>{cyl(.07,.07,1.2,C.white,0,.6,0,g);box(.5,1.2,.4,C.dark,0,1.75,0,g);[0xff4d4d,C.sun,0x4ade80].forEach((c,i)=>ball(.14,c,0,2.12-i*.37,.22,g,{emissive:c,emissiveIntensity:.4}))});
+ tick=null;
+}
+function drawBoxes(){
+ labels.textContent='';
+ if(!seeing)return;
+ const w=stage.clientWidth,h=stage.clientHeight;world.updateMatrixWorld(true);
+ targets.forEach(o=>{
+  const b=new T.Box3().setFromObject(o.g);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(let i=0;i<8;i++){const v=new T.Vector3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).project(camera);
+   const x=(v.x+1)/2*w,y=(1-v.y)/2*h;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const d=document.createElement('div');d.className='box';d.style.cssText='left:'+x0+'px;top:'+y0+'px;width:'+(x1-x0)+'px;height:'+(y1-y0)+'px';
+  d.innerHTML='<em>'+o.name+'</em>';labels.appendChild(d);
+ });
+}
+
+function smartCar(){
+ const g=new T.Group();world.add(g);
+ cyl(2.6,2.6,.12,C.violet,0,-.9,0,g);
+ const c=car(g);c.scale.setScalar(1.8);c.position.y=-.84;
+ const rings=[0,1,2].map(()=>{const r=mesh(new T.TorusGeometry(1,.025,8,60),C.aqua,0,-.78,0,g,{transparent:true,emissive:C.aqua});r.rotation.x=Math.PI/2;return r});
+ tick=t=>rings.forEach((r,i)=>{const k=(t*.45+i/3)%1;r.scale.setScalar(1+k*1.9);r.material.opacity=1-k});
+}
+
+/* car simulator */
+const NAMES={F:'أمام',B:'خلف',R:'لف يمين',L:'لف يسار'},CODE={F:'car.forward()',B:'car.backward()',R:'car.turn_right()',L:'car.turn_left()'};
+const WALLS=['0,1','2,3','1,0'],GOAL='3,1';
+let prog=[],run=null,me=null;
+const cell=(x,z)=>new T.Vector3((x-2)*1.1,0,(z-2)*1.1);
+function home(){me={x:0,z:4,h:0};if(world.userData.car){world.userData.car.position.copy(cell(0,4));world.userData.car.rotation.y=0}}
+function sim(){
+ run=null;
+ for(let x=0;x<5;x++)for(let z=0;z<5;z++){const p=cell(x,z);box(1.02,.1,1.02,(x+z)%2?C.violet:0x5a4bc4,p.x,-.07,p.z)}
+ WALLS.forEach(k=>{const p=cell(...k.split(',').map(Number));box(.7,.6,.7,C.sun,p.x,.3,p.z)});
+ const g=cell(3,1);cyl(.04,.04,1.3,C.white,g.x,.65,g.z);box(.55,.35,.05,C.aqua,g.x+.3,1.12,g.z,null,{emissive:0x116655});
+ world.userData.car=car();world.userData.car.scale.setScalar(.8);home();
+ tick=null;
+}
+function showProg(on){
+ const el=$('#program');if(!el)return;
+ el.innerHTML=prog.map((c,i)=>'<span class="'+(i===on?'on':'')+'">'+NAMES[c]+'</span>').join('')||'اضغطي الأوامر بالترتيب';
+ $('#code').textContent=prog.map(c=>CODE[c]).join('\n')||'# code';
+}
+function start(){
+ if(!glOK)return say('المحاكي يحتاج المجسمات. حدّثي الصفحة.');
+ if(!prog.length)return say('أضيفي أوامر أولاً.');
+ home();run={i:0,t:0,list:prog.slice()};say('السيارة تنفذ الأوامر…');
+}
+function step(dt){
+ if(!run)return;
+ const c=run.list[run.i],m=world.userData.car;
+ if(!run.from){
+  const d=[[0,-1],[1,0],[0,1],[-1,0]][me.h],s=c==='F'?1:c==='B'?-1:0;
+  const to={x:me.x+d[0]*s,z:me.z+d[1]*s,h:me.h+(c==='R'?1:c==='L'?-1:0)};
+  if(s&&(to.x<0||to.x>4||to.z<0||to.z>4||WALLS.includes(to.x+','+to.z))){run=null;showProg();return say('<b>اصطدمت!</b> عدّلي الأوامر وجربي مرة ثانية.')}
+  run.from=me;run.to=to;run.t=0;showProg(run.i);
+ }
+ run.t=Math.min(1,run.t+dt*(calm?5:2));
+ m.position.lerpVectors(cell(run.from.x,run.from.z),cell(run.to.x,run.to.z),run.t);
+ m.rotation.y=-(run.from.h+(run.to.h-run.from.h)*run.t)*Math.PI/2;
+ if(run.t===1){
+  me={x:run.to.x,z:run.to.z,h:(run.to.h+4)%4};run.from=null;run.i++;
+  if(run.i===run.list.length){const won=me.x+','+me.z===GOAL;run=null;showProg();say(won?'<b>برافو! وصلتي للعلم.</b>':'خلصت الأوامر وما وصلت العلم. زيدي أو عدّلي.')}
+ }
+}
+
+/* quiz */
+const QS=[
+ ['كيف تتعلم الآلة؟',['من الأمثلة والبيانات','من النوم','ما تتعلم أبداً'],0],
+ ['الرؤية الحاسوبية تخلي الكمبيوتر…',['يسمع الأصوات','يفهم الصور والفيديو','يشم الروائح'],1],
+ ['ايش يساعد السيارة الذكية تعرف اللي حولها؟',['المقاعد','الحساسات والكاميرات','لون السيارة'],1],
+ ['نظارة VR تعطيك تجربة…',['واقع افتراضي','طباعة ورقية','مكالمة هاتفية'],0],
+ ['أصغر مربع في الصورة اسمه…',['حساس','بكسل','نموذج'],1],
+ ['لو المساعد الذكي أعطاك معلومة، ايش تسوين؟',['أنشرها فوراً','أتأكد من مصدر موثوق','أصدقها دايماً'],1],
+ ['ليش نختبر النموذج ببيانات جديدة؟',['عشان نعرف إنه فهم ما هو بس حفظ','عشان يصير أبطأ','عشان نمسح البيانات'],0],
+ ['في التعلم بإشراف نعطي الآلة…',['أمثلة بدون إجابات','أمثلة ومعها الإجابات','ولا شي'],1],
+ ['أفضل كلمة مرور لجهاز ذكي…',['اللي جت معه','كلمة قوية غيرتيها','١٢٣٤'],1]];
+let q=0,score=0;
+function quiz(){
+ const el=$('#quiz');if(!el)return;
+ if(q>=QS.length){el.innerHTML='<div class="say">نتيجتكم <b>'+score+' من '+QS.length+'</b></div><button id="again">مرة ثانية</button>';$('#again').onclick=()=>{q=0;score=0;quiz()};return}
+ const [text,opts,right]=QS[q];
+ el.innerHTML='<p><b>'+text+'</b></p><div class="opts">'+opts.map(o=>'<button>'+o+'</button>').join('')+'</div><button id="nq" class="main" hidden>السؤال التالي</button>';
+ const bs=el.querySelectorAll('.opts button');
+ bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[right].className='good';if(i===right)score++;else b.className='bad';$('#nq').hidden=false});
+ $('#nq').onclick=()=>{q++;quiz()};
+}
+function journey(){
+ const b=[0,1,2,3,4,5].map(i=>ball(.22+i*.07,[C.aqua,C.coral,C.sun][i%3],-3+i*1.2,-1.8+i*.7,0));
+ b.forEach((x,i)=>{if(i)line(b[i-1].position.clone(),x.position.clone(),C.white,.7)});
+ tick=t=>b.forEach((x,i)=>x.scale.setScalar(1+Math.max(0,Math.sin(t*2-i*.8))*.3));
+}
+function blank(){tick=null}
+function net(){
+ const L=[3,5,5,2].map((n,i)=>Array.from({length:n},(_,j)=>new T.Vector3(-3+i*2,((n-1)/2-j)*.9,0)));
+ L.forEach((l,i)=>l.forEach(p=>{ball(.22,[C.aqua,C.violet,C.violet,C.coral][i],p.x,p.y,0);if(i<3)L[i+1].forEach(q=>line(p,q,C.violet,.55))}));
+ const dots=Array.from({length:8},()=>ball(.09,C.sun,0,0,0,null,{emissive:C.sun}));
+ tick=t=>dots.forEach((d,k)=>{const u=(t*.7+k*.37)%3,i=Math.floor(u),n=Math.floor(t*.7+k*.37)/3|0;d.position.lerpVectors(L[i][(k+n)%L[i].length],L[i+1][(k*3+n)%L[i+1].length],u-i)});
+}
+function iotNet(){
+ ball(.75,C.aqua,0,0,0,null,{emissive:0x116655});
+ const nodes=[C.coral,C.sun,C.white,C.violet,C.coral,C.sun].map((c,i)=>{const a=i*Math.PI/3,p=new T.Vector3(Math.cos(a)*2.8,i%2?.8:-.8,Math.sin(a)*2.8);box(.55,.55,.55,c,p.x,p.y,p.z);line(new T.Vector3(),p,C.violet,.9);return p});
+ const dots=nodes.map(()=>ball(.1,C.sun,0,0,0,null,{emissive:C.sun}));
+ tick=t=>dots.forEach((d,i)=>{const k=(t*.6+i*.17)%1;d.position.copy(nodes[i]).multiplyScalar(i%2?k:1-k)});
+}
+let home3={};
+function house(){
+ box(5,.15,3.6,C.violet,0,-1,0);
+ box(5,2.2,.12,0x5a4bc4,0,.1,-1.8);box(.12,2.2,3.6,0x4a3fa0,-2.5,.1,0);
+ const bulb=ball(.24,0x555577,0,.9,-.5);cyl(.02,.02,.5,C.white,0,1.3,-.5);
+ const fan=new T.Group();world.add(fan);fan.position.set(1.5,.3,-.9);
+ [0,1,2,3].forEach(i=>{const h=new T.Group();h.rotation.z=i*Math.PI/2;fan.add(h);box(.18,.6,.05,C.aqua,0,.34,0,h)});ball(.13,C.sun,0,0,0,fan);
+ cyl(.05,.05,1.2,C.white,1.5,-.35,-.95);
+ const door=new T.Group();world.add(door);door.position.set(-1.8,-.9,-1.68);box(.8,1.6,.08,C.coral,.4,.8,0,door);ball(.06,C.sun,.68,.8,.08,door);
+ box(1.3,.4,.7,C.sun,-.2,-.72,.2);
+ home3={bulb,fan,door,lamp:false,spin:false,open:false};
+ tick=(t,dt)=>{if(home3.spin)fan.rotation.z-=calm?.05:dt*9;door.rotation.y+=((home3.open?1.3:0)-door.rotation.y)*.1};
+}
+function smartHome(){
+ const h=home3,show=msg=>{
+  if(glOK){h.bulb.material.color.setHex(h.lamp?C.sun:0x555577);h.bulb.material.emissive.setHex(h.lamp?0xccaa22:0)}
+  say(msg||('النور <b>'+(h.lamp?'شغال':'طافي')+'</b>، المروحة <b>'+(h.spin?'شغالة':'طافية')+'</b>، الباب <b>'+(h.open?'مفتوح':'مقفل')+'</b>'))};
+ const auto=()=>{const t=val('temp');$('#tempv').textContent=t;if(!$('#auto').checked)return show();
+  h.spin=t>28;h.lamp=$('#night').checked;show('تلقائي: الحرارة '+t+'، فالمروحة <b>'+(h.spin?'اشتغلت':'طافية')+'</b>، والنور <b>'+(h.lamp?'شغال لأنه ليل':'طافي لأنه نهار')+'</b>')};
+ [['lamp','lamp'],['fan','spin'],['door','open']].forEach(([id,k])=>$('#'+id).onclick=()=>{h[k]=!h[k];show()});
+ ['auto','night','temp'].forEach(id=>$('#'+id).oninput=auto);
+}
+function mixer(){
+ const up=()=>{const v=['cr','cg','cb'].map(id=>{$('#'+id+'v').textContent=val(id);return val(id)});const e=$('#swatch');
+  e.style.background='rgb('+v+')';e.style.color=.3*v[0]+.59*v[1]+.11*v[2]>130?'#000':'#fff';e.textContent='RGB('+v.join(', ')+')'};
+ ['cr','cg','cb'].forEach(id=>$('#'+id).oninput=up);up();
+}
+function party(){
+ const bits=[];for(let i=0;i<140;i++)bits.push(box(.14,.22,.04,[C.sun,C.coral,C.aqua,C.white][i%4],(Math.random()-.5)*8,(Math.random()-.5)*7,(Math.random()-.5)*4));
+ const c=car();c.scale.setScalar(2);c.position.y=-1;
+ tick=(t,dt)=>{bits.forEach((b,i)=>{b.position.y-=dt*(.5+i%5*.18);b.rotation.x+=dt*2;b.rotation.z+=dt;if(b.position.y<-3.5)b.position.y=3.5});c.rotation.y=t*.8};
+}
+
+/* reveal cards: press a card, read the answer below */
+const cards=list=>'<div class="cards">'+list.map(c=>'<button data-a="'+c[1]+'">'+c[0]+'</button>').join('')+'</div><div class="say" id="say">اضغطي على أي بطاقة.</div>';
+const useCards=()=>panel.querySelectorAll('.cards button').forEach(b=>b.onclick=()=>say('<b>'+b.textContent+':</b> '+b.dataset.a));
+
+/* guessing game */
+const GAME=[['آلة حاسبة تجمع رقمين',0,'تتبع قاعدة ثابتة وما تتعلم.'],['الجوال يفتح بوجهك',1,'يتعرف على ملامحك.'],['مروحة تشتغل بزر',0,'تشغيل وإطفاء فقط.'],['تطبيق يقترح لك فيديوهات',1,'يتعلم من اللي تشاهدينه.'],['منبه يرن الساعة ٦',0,'ينفذ وقت محدد.'],['مترجم يترجم جملة كاملة',1,'يفهم سياق الكلام.']];
+let gi=0,gs=0;
+function game(){
+ const el=$('#game');if(!el)return;
+ if(gi>=GAME.length){el.innerHTML='<div class="say">نتيجتكم <b>'+gs+' من '+GAME.length+'</b></div><button id="re">العبوا مرة ثانية</button>';$('#re').onclick=()=>{gi=0;gs=0;game()};return}
+ const [t,a,why]=GAME[gi];
+ el.innerHTML='<div class="say"><b>'+t+'</b></div><div class="row"><button data-a="1">ذكاء اصطناعي</button><button data-a="0">برنامج أو جهاز عادي</button></div><div id="why"></div>';
+ const bs=el.querySelectorAll('[data-a]');
+ bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.disabled=true);const ok=+b.dataset.a===a;if(ok)gs++;
+  $('#why').innerHTML='<p>'+(ok?'<b>صح!</b> ':'<b>لا.</b> ')+why+'</p><button class="main" id="nx">التالي</button>';$('#nx').onclick=()=>{gi++;game()}});
+}
+
+/* pixel lab */
+let lab=null,src=null,paint={};
+function sample(){
+ const c=document.createElement('canvas');c.width=c.height=480;const x=c.getContext('2d');
+ const dot=(a,b,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
+ const tri=(f,...p)=>{x.fillStyle=f;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[2],p[3]);x.lineTo(p[4],p[5]);x.fill()};
+ x.fillStyle='#8fd8ff';x.fillRect(0,0,480,480);dot(400,75,45,'#ffd23f');x.fillStyle='#63c46b';x.fillRect(0,390,480,90);
+ tri('#f29b38',110,230,135,70,230,160);tri('#f29b38',370,230,345,70,250,160);tri('#ff9fb2',135,185,148,110,195,160);tri('#ff9fb2',345,185,332,110,285,160);
+ dot(240,265,150,'#f29b38');dot(240,320,75,'#fff3df');
+ [180,300].forEach(a=>{dot(a,235,32,'#fff');dot(a,240,18,'#1b1446');dot(a+7,232,6,'#fff')});
+ tri('#e0527a',220,290,260,290,240,312);
+ x.strokeStyle='#3b2410';x.lineWidth=5;x.beginPath();x.moveTo(240,310);x.lineTo(240,335);x.moveTo(205,340);x.quadraticCurveTo(225,360,240,335);x.quadraticCurveTo(255,360,275,340);
+ [[-1,295],[-1,325],[1,295],[1,325]].forEach(([d,y])=>{x.moveTo(240+d*70,y);x.lineTo(240+d*185,y+(y<300?-15:10))});x.stroke();
+ return c;
+}
+const val=id=>+$('#'+id).value;
+function render(){
+ if(!lab||!$('#res'))return;
+ const n=val('res'),b=val('bri'),k=val('con')/100,gray=$('#gray').checked,nums=$('#nums').checked;
+ $('#resv').textContent=n;$('#briv').textContent=b;$('#conv').textContent=val('con');
+ const small=document.createElement('canvas');small.width=small.height=n;const sx=small.getContext('2d');
+ sx.fillStyle='#fff';sx.fillRect(0,0,n,n);sx.drawImage(src,0,0,n,n);
+ const d=sx.getImageData(0,0,n,n),a=d.data;
+ for(let i=0;i<a.length;i+=4){
+  if(gray)a[i]=a[i+1]=a[i+2]=.3*a[i]+.59*a[i+1]+.11*a[i+2];
+  for(let j=0;j<3;j++)a[i+j]=(a[i+j]-128)*k+128+b;
+ }
+ if($('#edge').checked){const g=[];for(let i=0;i<a.length;i+=4)g.push(.3*a[i]+.59*a[i+1]+.11*a[i+2]);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const k0=y*n+x,v=Math.min(255,3*(Math.abs(g[k0]-g[x<n-1?k0+1:k0])+Math.abs(g[k0]-g[y<n-1?k0+n:k0])));a[k0*4]=a[k0*4+1]=a[k0*4+2]=v}}
+ sx.putImageData(d,0,0);
+ for(const key in paint){const [px,py]=key.split(',');sx.fillStyle=paint[key];sx.fillRect(+px,+py,1,1)}
+ const x=lab.getContext('2d'),w=lab.width,u=w/n;x.imageSmoothingEnabled=false;x.drawImage(small,0,0,w,w);
+ if(nums&&n<=24){const all=sx.getImageData(0,0,n,n).data;x.font=Math.floor(u*.38)+'px monospace';x.textAlign='center';x.textBaseline='middle';
+  for(let py=0;py<n;py++)for(let px=0;px<n;px++){const i=(py*n+px)*4,l=Math.round(.3*all[i]+.59*all[i+1]+.11*all[i+2]);x.fillStyle=l>130?'#000':'#fff';x.fillText(l,(px+.5)*u,(py+.5)*u)}}
+ $('#numnote').textContent=nums&&n>24?'الأرقام تظهر لما تكون الدقة ٢٤ أو أقل.':'';
+}
+function reset(){paint={};$('#res').value=20;$('#bri').value=0;$('#con').value=100;$('#gray').checked=false;$('#edge').checked=false;$('#nums').checked=false;render()}
+function pixelLab(){
+ lab=document.createElement('canvas');lab.id='lab';lab.width=lab.height=960;stage.appendChild(lab);
+ src=sample();
+ let down=false;
+ const dab=e=>{const r=lab.getBoundingClientRect(),side=Math.min(r.width,r.height),n=val('res');
+  const px=Math.floor((e.clientX-r.left-(r.width-side)/2)/side*n),py=Math.floor((e.clientY-r.top-(r.height-side)/2)/side*n);
+  if(px>=0&&py>=0&&px<n&&py<n){paint[px+','+py]=$('#pen').value;render()}};
+ lab.addEventListener('pointerdown',e=>{e.stopPropagation();down=true;dab(e)});
+ lab.addEventListener('pointermove',e=>{if(down)dab(e)});
+ ['pointerup','pointercancel','pointerleave'].forEach(t=>lab.addEventListener(t,()=>down=false));
+ $('#res').oninput=()=>{paint={};render()};
+ ['bri','con','gray','edge','nums'].forEach(id=>$('#'+id).oninput=render);
+ $('#reset').onclick=()=>{src=sample();reset()};
+ $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{
+   const c=document.createElement('canvas');c.width=c.height=480;const m=Math.min(im.width,im.height);
+   c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,480,480);src=c;reset()};im.src=rd.result};rd.readAsDataURL(f)};
+ reset();
+}
+const slider=(id,label,min,max,v)=>'<div class="ctl"><label for="'+id+'">'+label+'</label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+v+'"><span id="'+id+'v">'+v+'</span></div>';
+
+/* ---------- slides ---------- */
+
+/* illustrations: inline SVG drawn here, no external images */
+const sv=b=>`<svg viewBox="0 0 64 64" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+const Y='stroke="#ffd23f"',R='stroke="#ff6f91"';
+const IC={
+ face:sv(`<rect x="16" y="5" width="32" height="54" rx="6"/><circle cx="32" cy="26" r="8" ${Y}/><path d="M23 42c4 5 14 5 18 0" ${Y}/>`),
+ map:sv(`<path d="M32 58C20 42 15 34 15 26a17 17 0 0134 0c0 8-5 16-17 32z"/><circle cx="32" cy="26" r="6" ${Y}/>`),
+ mic:sv(`<rect x="24" y="5" width="16" height="31" rx="8"/><path d="M15 29a17 17 0 0034 0M32 46v12M23 58h18" ${Y}/>`),
+ play:sv(`<rect x="5" y="12" width="54" height="38" rx="8"/><path d="M27 23l14 8-14 8z" ${Y} fill="#ffd23f"/>`),
+ chat:sv(`<path d="M6 10h31v22H22l-8 8v-8H6z"/><path d="M27 28h31v22H50l-8 8v-8H27z" ${Y}/>`),
+ cam:sv(`<rect x="5" y="18" width="54" height="34" rx="6"/><circle cx="32" cy="35" r="10" ${Y}/><path d="M22 18l4-8h12l4 8"/>`),
+ plate:sv(`<rect x="3" y="19" width="58" height="28" rx="5"/><text x="32" y="38" text-anchor="middle" font-size="13" font-family="monospace" fill="#ffd23f" stroke="none">ABC 123</text>`),
+ xray:sv(`<rect x="10" y="6" width="44" height="52" rx="6"/><path d="M32 14v34M21 21c7 3 15 3 22 0M21 30c7 3 15 3 22 0M21 39c7 3 15 3 22 0" ${Y}/>`),
+ factory:sv(`<path d="M4 50h56"/><rect x="9" y="30" width="16" height="16"/><rect x="39" y="30" width="16" height="16" ${R}/><path d="M43 34l8 8M51 34l-8 8" ${R}/>`),
+ mail:sv(`<rect x="5" y="14" width="54" height="36" rx="5"/><path d="M7 18l25 19 25-19" ${Y}/>`),
+ spam:sv(`<rect x="5" y="14" width="54" height="36" rx="5" ${R}/><path d="M7 18l25 19 25-19M22 24l20 20M42 24L22 44" ${R}/>`),
+ chess:sv(`<circle cx="32" cy="15" r="8"/><path d="M26 25h12l5 24H21zM15 57h34" ${Y}/>`),
+ go:sv(`<circle cx="23" cy="24" r="13" fill="#f6f3ff"/><circle cx="42" cy="40" r="13" fill="#1b1446" stroke="#f6f3ff"/>`)
+};
+const gal=l=>'<div class="gal">'+l.map(f=>'<figure>'+f[0]+'<figcaption><b>'+f[1]+'</b>'+(f[2]?'<br>'+f[2]:'')+'</figcaption></figure>').join('')+'</div>';
+const tx='font-family="Tajawal,sans-serif" fill="#f6f3ff"';
+const SENSE=`<figure class="pic"><svg viewBox="0 0 300 170" role="img" aria-label="سيارة من الأعلى تظهر مجالات الكاميرا والرادار والليدار والحساسات الصوتية">
+<circle cx="150" cy="98" r="68" fill="none" stroke="#3ee6d0" stroke-dasharray="4 4" stroke-width="2"/>
+<polygon points="150,72 92,8 208,8" fill="#ffd23f" opacity=".25"/>
+<polygon points="150,72 136,0 164,0" fill="#ff6f91" opacity=".5"/>
+<path d="M124 130q26 20 52 0M114 138q36 28 72 0" fill="none" stroke="#3ee6d0" stroke-width="2"/>
+<rect x="130" y="72" width="40" height="58" rx="10" fill="#ff6f91"/><rect x="136" y="80" width="28" height="14" rx="3" fill="#1b1446"/>
+<g font-size="13" ${tx} text-anchor="end"><circle cx="238" cy="30" r="5" fill="#ffd23f"/><text x="292" y="35">كاميرا</text><circle cx="238" cy="54" r="5" fill="#ff6f91"/><text x="292" y="59">رادار</text><circle cx="238" cy="78" r="5" fill="none" stroke="#3ee6d0" stroke-width="2"/><text x="292" y="83">ليدار</text><path d="M232 104h12" stroke="#3ee6d0" stroke-width="2"/><text x="292" y="107">صوتية</text></g></svg><figcaption>السيارة من فوق: كل حساس يغطي مجال مختلف.</figcaption></figure>`;
+const SCENE=`<figure class="pic"><svg viewBox="0 0 300 124" role="img" aria-label="كورة تتدحرج من خلف سيارة واقفة وطفل خلفها والسيارة الذكية تبطئ">
+<rect y="68" width="300" height="44" fill="#3a3180"/><path d="M0 90h300" stroke="#c3bbf0" stroke-dasharray="10 8"/>
+<rect x="18" y="58" width="62" height="22" rx="8" fill="#ff6f91"/><rect x="31" y="44" width="34" height="16" rx="5" fill="#f6f3ff"/><circle cx="33" cy="82" r="7" fill="#1b1446"/><circle cx="66" cy="82" r="7" fill="#1b1446"/>
+<path d="M88 60q16 8 0 22M97 54q26 14 0 34" fill="none" stroke="#3ee6d0" stroke-width="2"/>
+<rect x="190" y="52" width="56" height="32" rx="5" fill="#ffd23f"/><circle cx="268" cy="58" r="6" fill="#f2b98f"/><rect x="262" y="65" width="12" height="19" rx="4" fill="#3ee6d0"/>
+<circle cx="150" cy="92" r="6" fill="#ff6f91"/><path d="M184 92h-26" stroke="#f6f3ff" stroke-dasharray="3 3"/>
+<g font-size="11" ${tx} text-anchor="middle"><text x="150" y="108">الكورة</text><text x="218" y="46">سيارة واقفة</text><text x="268" y="46">طفل؟</text><text x="50" y="28" fill="#3ee6d0">تحس وتتوقع وتبطئ</text></g></svg><figcaption>الكورة تعني إن ممكن يطلع طفل، فتبطئ السيارة قبل ما تشوفه.</figcaption></figure>`;
+const names='<div class="people"><div><span>مقدمة الدورة</span><strong>راما الزهراني</strong></div><div><span>رائدة النشاط</span><strong>منى عسيري</strong></div><div><span>مديرة المدرسة</span><strong>ولاء الزهراني</strong></div></div>';
+const S=[
+ {d:coder,cam:[0,0,8.5],sec:'البداية',h:'<h1>مبرمجي ذكاء المستقبل</h1><p>دورة نكتشف فيها كيف تفكر الآلة، وكيف ترى، وكيف تقود.</p>'+names},
+ {d:topics,cam:[0,0,8.5],h:'<h2>رحلتنا اليوم</h2><div class="topics"><button data-go="ai"><i>١</i>مقدمة بالذكاء الاصطناعي</button><button data-go="ml"><i>٢</i>تعلم الآلة</button><button data-go="cv"><i>٣</i>الرؤية الحاسوبية</button><button data-go="car"><i>٤</i>برمجة السيارات الذكية</button></div>'},
+ {d:coder,cam:[0,0,8.5],id:'ai',sec:'الذكاء الاصطناعي',h:'<span class="tag">الموضوع الأول</span><h2>ايش هو الذكاء الاصطناعي؟</h2><p>هو أن ينفذ الحاسب مهام تحتاج عادةً إلى تفكير الإنسان.</p><ul><li><b>يتعلم</b> من البيانات والأمثلة</li><li><b>يفهم</b> الكلام والنصوص</li><li><b>يتعرف</b> على الصور والأصوات</li><li><b>يقرر</b> ويقترح الحلول</li><li><b>يولّد</b> نصوص ورسومات</li></ul><div class="say">سؤال للبنات: وين استخدمتي الذكاء الاصطناعي اليوم؟</div>'},
+ {d:journey,cam:[0,0,8.5],h:'<span class="tag">الموضوع الأول</span><h2>رحلة الذكاء الاصطناعي</h2><ul><li><b>١٩٥٠:</b> آلان تورينغ يسأل: هل تقدر الآلة تفكر؟</li><li><b>١٩٥٦:</b> ظهور اسم «الذكاء الاصطناعي» في مؤتمر دارتموث</li><li><b>١٩٩٧:</b> حاسب Deep Blue يغلب بطل العالم في الشطرنج</li><li><b>٢٠١١:</b> نظام Watson يفوز في مسابقة معلومات</li><li><b>٢٠١٦:</b> برنامج AlphaGo يغلب بطل لعبة Go</li><li><b>٢٠٢٢:</b> انتشار المساعدات التوليدية مثل ChatGPT</li></ul>'+gal([[IC.chess,'Deep Blue','١٩٩٧'],[IC.go,'AlphaGo','٢٠١٦'],[IC.chat,'ChatGPT','٢٠٢٢']])},
+ {d:topics,cam:[0,0,8.5],h:'<span class="tag">الموضوع الأول</span><h2>وين نلقاه حولنا؟</h2><p>اختاري مجال:</p>'+cards([['الصحة','يساعد الأطباء يكتشفون الأمراض من صور الأشعة.'],['التعليم','يشرح الدرس بأكثر من طريقة ويقترح تمارين تناسب مستواك.'],['البيت','مكانس ذكية تعرف شكل الغرفة، وأجهزة تسمع أوامرك.'],['المواصلات','تطبيقات الخرائط تتوقع الزحمة وتقترح أسرع طريق.'],['الزراعة','يصور النباتات ويكتشف المرض ويحدد كمية الماء.'],['الأمن','البنوك تكتشف العمليات الغريبة على البطاقة.'],['الفضاء','مركبات المريخ تختار طريقها وتتفادى الصخور.'],['الترفيه','اقتراح المقاطع، وخصوم أذكى في الألعاب.']]),on:useCards},
+ {d:topics,cam:[0,0,8.5],h:'<span class="tag">أمثلة</span><h2>ذكاء اصطناعي في يومك</h2><p>ستة أمثلة تستخدمينها بدون ما تنتبهين:</p>'+gal([[IC.mic,'المساعد الصوتي','تسألينه عن الطقس فيفهم صوتك ويرد.'],[IC.map,'الخرائط','تتوقع الزحمة وتختار أسرع طريق.'],[IC.face,'فتح الجوال','يقارن وجهك بالمحفوظ.'],[IC.play,'اقتراح المقاطع','يتعلم من اللي شاهدتيه.'],[IC.chat,'الترجمة','يترجم الجملة كاملة بمعناها.'],[IC.cam,'الكاميرا','تلقط الوجه وتضبط الإضاءة.']])+'<div class="say">اختاري مثال وقولي: ايش البيانات اللي يتعلم منها؟</div>'},
+ {d:chip,cam:[0,0,8.5],h:'<span class="tag">الموضوع الأول</span><h2>أنواع الذكاء الاصطناعي</h2><p>من حيث القدرة والاستخدام:</p>'+cards([['الضيق','متخصص في مهمة محددة مثل التعرف على الوجه. هذا الموجود حولنا.'],['التوليدي','ينشئ محتوى جديد: نص أو صورة أو صوت أو كود.'],['العام','يفكر في أي مجال مثل الإنسان. ما فيه اتفاق إنه تحقق، والعلماء مختلفين متى ممكن يصير.'],['الفائق','فكرة نظرية لذكاء يتجاوز الإنسان. غير موجود.']]),on:useCards},
+ {d:chip,cam:[0,0,8.5],h:'<span class="tag">الموضوع الأول</span><h2>معالجة اللغة</h2><p>فرع يخلي الحاسب يفهم <b>كلامنا المكتوب والمسموع</b> ويرد عليه.</p><ul><li><b>يحول الصوت لنص:</b> الإملاء في الجوال</li><li><b>يترجم</b> بين اللغات</li><li><b>يلخص</b> النصوص الطويلة</li><li><b>يكتشف</b> الرسائل المزعجة</li></ul><div class="say">العربي فيه تحدي: لهجات كثيرة، ونفس الكلمة لها أكثر من معنى. مثل «عين».</div>'},
+ {d:chip,cam:[0,0,8.5],h:'<span class="tag">الموضوع الأول</span><h2>الذكاء التوليدي</h2><p>يتعلم من كمية ضخمة من الأمثلة، ثم <b>ينشئ محتوى جديد</b>.</p><ul><li><b>نص:</b> قصص وشرح ورسائل</li><li><b>صور:</b> رسومات من وصف مكتوب</li><li><b>صوت:</b> قراءة وموسيقى</li><li><b>كود:</b> يساعد المبرمجين</li></ul><div class="say">المساعد النصي يتوقع الكلمة المناسبة التالية، عشان كذا ممكن يكتب كلام مقنع وهو غلط.</div>'},
+ {d:coder,cam:[0,0,8.5],h:'<span class="tag">الموضوع الأول</span><h2>كيف تسألينه صح؟</h2><p>لما تكتبين للمساعد الذكي، اذكري هذي الأشياء:</p>'+cards([['الدور','قولي له يتقمص مين. مثال: «اشرحي كأنك معلمة علوم»'],['المطلوب','ايش تبين منه بالضبط. مثال: «اشرحي دورة الماء»'],['لمن','مين بيقرأ الجواب. مثال: «لطالبة في المرحلة المتوسطة»'],['الشكل','كيف تبين الجواب يطلع. مثال: «في خمس نقاط ومعها مثال»'],['التأكد','اقرئي الجواب وقارنيه بالكتاب قبل ما تعتمدينه.']])+'<div class="cmp"><div><b>طلب ضعيف</b><br>«اشرحي دورة الماء»</div><div><b>طلب أفضل</b><br>«اشرحي كأنك معلمة علوم لطالبة في المتوسط دورة الماء في خمس نقاط ومعها مثال»</div></div>',on:useCards},
+ {d:arm,cam:[0,0,8.5],h:'<span class="tag">الموضوع الأول</span><h2>الروبوتات</h2><p>الروبوت آلة تتحرك وتنفذ. مو كل روبوت فيه ذكاء اصطناعي.</p>'+cards([['المصنع','أذرع تركب وتلحم بدقة، وكثير منها يكرر حركة مبرمجة.'],['المستشفى','روبوتات تساعد الجراح وتنقل الأدوية.'],['المستودعات','تنقل الصناديق وتتفادى بعضها.'],['البيت','مكنسة ترسم خريطة المكان.'],['الإنقاذ','تدخل أماكن خطيرة على الإنسان.']]),on:useCards},
+ {d:coder,cam:[0,0,8.5],h:'<span class="tag">الموضوع الأول</span><h2>وظائف المستقبل</h2><p>أي وحدة تشبهك؟</p>'+cards([['مهندسة ذكاء اصطناعي','تبني النماذج وتدربها.'],['عالمة بيانات','تطلع من الأرقام أفكار وقرارات.'],['مبرمجة روبوتات','تخلي الآلة تتحرك وتنفذ.'],['أمن سيبراني','تحمي الأجهزة والمعلومات.'],['مصممة تجربة','تخلي التقنية سهلة على الناس.'],['مختصة أخلاقيات','تتأكد إن التقنية عادلة وآمنة.']]),on:useCards},
+ {d:topics,cam:[0,0,8.5],h:'<span class="tag">الموضوع الأول</span><h2>السعودية والذكاء الاصطناعي</h2><ul><li><b>سدايا:</b> الهيئة السعودية للبيانات والذكاء الاصطناعي، تأسست عام ٢٠١٩</li><li><b>علّام:</b> نموذج لغوي عربي طورته سدايا</li><li><b>رؤية ٢٠٣٠:</b> التقنية والبيانات من ممكناتها</li><li><b>٢٠٢٦:</b> سمّته المملكة «عام الذكاء الاصطناعي»</li></ul><div class="say">ايش المشروع اللي تتمنين تسوينه لوطنك بالذكاء الاصطناعي؟</div>'},
+ {d:shield,cam:[0,0,8.5],h:'<span class="tag">الموضوع الأول</span><h2>استخدميه بذكاء</h2><p>له فوائد كبيرة، ويحتاج انتباه:</p>'+cards([['يغلط','ممكن يعطي معلومة غلط بثقة. تأكدي من مصدر موثوق.'],['الخصوصية','لا تعطينه اسمك الكامل أو عنوانك أو صورك الخاصة.'],['التزييف','فيه صور ومقاطع وأصوات مزيفة تبان حقيقية. لا تنشرين قبل ما تتأكدين.'],['التحيز','لو تعلم من بيانات ناقصة تطلع قراراته غير عادلة.'],['الأمانة','خليه يساعدك تفهمين، ولا ينحل الواجب بدالك.']]),on:useCards},
+ {d:headset,cam:[0,1,8.5],h:'<span class="tag">لعبة</span><h2>ذكاء اصطناعي ولا لا؟</h2><div id="game" style="display:flex;flex-direction:column;gap:10px"></div>',on:()=>{gi=0;gs=0;game()}},
+ {d:headset,cam:[0,1,8.5],h:'<span class="tag">نشاط</span><h2>جربي الواقع الافتراضي VR</h2><p>النظارة تنقلك لعالم ثلاثي الأبعاد، والذكاء الاصطناعي يساعدها تتبع <b>حركة رأسك ويدينك</b>.</p><ul><li>اجلسي أو قفي في مكان فاضي</li><li>ثبتي النظارة واضبطي الرؤية</li><li>التفتي يمين ويسار بهدوء</li><li>لو حسيتي بدوخة شيلي النظارة</li></ul><div class="say">بعد التجربة: ايش أكثر شي حسيتي إنه حقيقي؟ وفين ممكن نستفيد منه في المدرسة؟</div>'},
+ {d:chip,cam:[0,0,8.5],id:'ml',sec:'تعلم الآلة',h:'<span class="tag">الموضوع الثاني</span><h2>تعلم الآلة</h2><p>بدل ما نكتب للحاسب كل قاعدة، نعطيه <b>أمثلة</b> ويستنتج القاعدة بنفسه.</p><p>الخطوات:</p><ul><li><b>نجمع</b> البيانات، مثل صور فواكه</li><li><b>ننظفها</b> ونشيل الغلط منها</li><li><b>ندرّب</b> النموذج عليها</li><li><b>نختبره</b> بأمثلة ما شافها</li><li><b>نحسّنه</b> ونعيد</li></ul><div class="say">مثل ما تتعلمين: تحلين تمارين كثيرة وبعدين تختبرين.</div>'},
+ {d:topics,cam:[0,0,8.5],h:'<span class="tag">الموضوع الثاني</span><h2>طرق تعلم الآلة</h2><p>ثلاث طرق مشهورة:</p>'+cards([['بإشراف','نعطيه الأمثلة ومعها الإجابة: هذي تفاحة وهذي موزة.'],['بدون إشراف','نعطيه بيانات بدون إجابات، وهو يجمع المتشابه مع بعض.'],['بالتعزيز','يجرب ويأخذ مكافأة إذا أحسن، مثل روبوت يتعلم المشي.'],['التعلم العميق','شبكات عصبية بطبقات كثيرة، ممتازة في الصور والصوت.']]),on:useCards},
+ {d:ml,cam:[0,.6,8],h:'<span class="tag">مثال</span><h2>كيف يعرف البريد الرسالة المزعجة؟</h2><p>ندرّبه على رسائل نعرف نتيجتها، وهذا <b>تعلم بإشراف</b>:</p>'+gal([[IC.spam,'«مبروك فزتي بجائزة! اضغطي الرابط»','<b>مزعجة</b>'],[IC.mail,'«تذكير: اختبار العلوم الأحد»','<b>عادية</b>'],[IC.spam,'«خصم ٩٠٪ اليوم فقط!!!»','<b>مزعجة</b>']])+'<div class="say">النموذج يلاحظ كلمات وعلامات تتكرر في المزعج، مثل «جائزة» و«!!!»، ثم يستخدمها يحكم على رسائل جديدة ما شافها.</div>'},
+ {d:topics,cam:[0,0,8.5],h:'<span class="tag">الموضوع الثاني</span><h2>البيانات هي الأساس</h2><p>الآلة تتعلم من اللي نعطيها:</p>'+cards([['صور','مثل آلاف صور القطط.'],['نصوص','رسائل وكتب ومقالات.'],['أصوات','تسجيلات كلام.'],['أرقام','درجات حرارة وأسعار وقياسات.'],['الجودة','البيانات الغلط تعطي نتيجة غلط.']]),on:useCards},
+ {d:ml,cam:[0,.6,8],h:'<span class="tag">الموضوع الثاني</span><h2>الصفات والتصنيف</h2><p>الآلة تقارن <b>صفات</b> الأشياء عشان تميزها.</p><ul><li><b>اللون:</b> أحمر أو أصفر</li><li><b>الشكل:</b> دائري أو منحني</li><li><b>الوزن:</b> خفيف أو ثقيل</li><li><b>الملمس:</b> ناعم أو خشن</li></ul><div class="say">تحدي: ايش الصفات اللي تفرق بين القطة والأرنب؟</div>'},
+ {d:net,cam:[0,0,8],still:1,h:'<span class="tag">الموضوع الثاني</span><h2>الشبكات العصبية</h2><p>فكرتها مستوحاة من خلايا الدماغ، وهي في الحقيقة حسابات رياضية.</p><ul><li><b>طبقة الإدخال:</b> تستقبل البيانات</li><li><b>الطبقات المخفية:</b> تكتشف الأنماط</li><li><b>طبقة الإخراج:</b> تعطي النتيجة</li><li><b>الأوزان:</b> أرقام تحدد أهمية كل وصلة، وتتعدل أثناء التدريب</li></ul><div class="say">تابعي الإشارة في المجسم وهي تنتقل من طبقة لطبقة.</div>'},
+ {d:topics,cam:[0,0,8.5],h:'<span class="tag">الموضوع الثاني</span><h2>التدريب والاختبار</h2><p>نقسم البيانات قسمين:</p><ul><li><b>للتدريب:</b> الجزء الأكبر، مثل ٨٠ من كل ١٠٠</li><li><b>للاختبار:</b> الباقي، وما يشوفه النموذج وقت التدريب</li><li><b>الدقة:</b> لو صنف ١٨ صورة صح من ٢٠ فدقته ٩٠٪</li></ul><div class="say">لو حفظتي حل التمارين بدون فهم، تتلخبطين في سؤال جديد. الآلة كذلك، ونسميه «فرط التعلم».</div>'},
+ {d:chip,cam:[0,0,8.5],h:'<span class="tag">الموضوع الثاني</span><h2>وين نستخدم تعلم الآلة؟</h2><p>أمثلة من حياتنا:</p>'+cards([['البريد','يعزل الرسائل المزعجة.'],['التوصيات','يقترح منتجات ومقاطع تشبه ذوقك.'],['الطقس','يساعد في التوقعات.'],['لوحة المفاتيح','تتوقع الكلمة التالية.'],['البنوك','تكتشف الاحتيال.']]),on:useCards},
+ {d:ml,cam:[0,.6,8],still:1,h:'<span class="tag">تجربة</span><h2>علّمنا الآلة، نختبرها</h2><p>في المجسم أمثلة تفاح وموز. أضيفي فاكهة مجهولة وشوفي كيف تقرر الآلة من <b>أقرب ٣ أمثلة</b>.</p><div class="row"><button class="main" id="go">أضيفي فاكهة مجهولة</button></div><div class="say" id="say">توقعوا النتيجة قبل الضغط.</div>',on:()=>$('#go').onclick=classify},
+ {d:eye,cam:[0,0,8.5],id:'cv',sec:'الرؤية',h:'<span class="tag">الموضوع الثالث</span><h2>الرؤية الحاسوبية</h2><p>تعلّم الحاسب يفهم <b>الصور والفيديو</b>.</p><ul><li>الصورة مكونة من مربعات صغيرة اسمها <b>بكسلات</b></li><li>كل بكسل له <b>أرقام</b> تحدد لونه</li><li>في الأبيض والأسود: ٠ أسود و٢٥٥ أبيض</li><li>الملون فيه ثلاث أرقام: أحمر وأخضر وأزرق</li><li>كل ما زادت البكسلات وضحت التفاصيل</li></ul>'},
+ {d:blank,cam:[0,0,8.5],h:'<span class="tag">معمل</span><h2>عدّلي الصورة</h2><p>الصورة جودتها ضعيفة. عدّليها، أو <b>لوّني أي بكسل</b> بالضغط عليه.</p>'+slider('res','الدقة (بكسل)',8,160,20)+slider('bri','الإضاءة',-100,100,0)+slider('con','التباين',40,200,100)+'<div class="row"><label class="check"><input type="checkbox" id="gray">أبيض وأسود</label><label class="check"><input type="checkbox" id="edge">الحواف</label><label class="check"><input type="checkbox" id="nums">أرقام البكسلات</label><label class="check">القلم <input type="color" id="pen" value="#ff2d75"></label></div><div id="numnote"></div><div class="row"><label for="file">صورة من جهازك:</label><input type="file" id="file" accept="image/*"></div><div class="row"><button id="reset">رجّعي الصورة الأصلية</button></div>',on:pixelLab},
+ {d:cv,cam:[0,.5,8.5],still:1,h:'<span class="tag">الموضوع الثالث</span><h2>عين الحاسب</h2><p>بعد ما يقرأ البكسلات يبحث عن <b>الحواف</b> ثم <b>الأشكال</b> ثم يتعرف على الشيء.</p><div class="row"><button class="main" id="go">شغّلي عين الحاسب</button></div><div class="say" id="say">ايش الأشياء اللي تشوفونها؟</div>',on:()=>$('#go').onclick=()=>{if(!glOK)return;seeing=!seeing;$('#go').textContent=seeing?'أطفئي عين الحاسب':'شغّلي عين الحاسب';say(seeing?'الحاسب حدد كل شي ومعه <b>نسبة ثقته</b>. (محاكاة للتوضيح)':'ايش الأشياء اللي تشوفونها؟')}},
+ {d:blank,cam:[0,0,8.5],h:'<span class="tag">الموضوع الثالث</span><h2>خلط الألوان</h2><p>كل لون على الشاشة خليط من <b>أحمر وأخضر وأزرق</b> من ٠ إلى ٢٥٥.</p><div id="swatch"></div>'+slider('cr','أحمر',0,255,255)+slider('cg','أخضر',0,255,120)+slider('cb','أزرق',0,255,180)+'<div class="say">تحدي: سوّوا اللون الأصفر. وبعدين الأبيض.</div>',on:mixer},
+ {d:eye,cam:[0,0,8.5],h:'<span class="tag">الموضوع الثالث</span><h2>مهام الرؤية الحاسوبية</h2><p>ايش يقدر يسوي بالصورة؟</p>'+cards([['التصنيف','ايش في الصورة؟ قطة.'],['الكشف','وين هي؟ يرسم حولها مربع.'],['التقسيم','يحدد بكسلات القطة بالضبط.'],['التتبع','يلاحق الشيء في الفيديو.'],['قراءة النص','يحول الكتابة في الصورة إلى نص.']]),on:useCards},
+ {d:eye,cam:[0,0,8.5],h:'<span class="tag">الموضوع الثالث</span><h2>ليش أحيانًا يغلط؟</h2><p>أشياء تصعّب عليه الرؤية:</p>'+cards([['الإضاءة','الظلام أو النور القوي يخفي التفاصيل.'],['الزاوية','الشيء من فوق يختلف شكله عن الأمام.'],['التغطية','لو جزء منه مخفي.'],['الجودة','البكسلات القليلة تضيع التفاصيل، مثل معمل الصورة.'],['التشابه','أشياء شكلها قريب من بعض.']]),on:useCards},
+ {d:eye,cam:[0,0,8.5],h:'<span class="tag">الموضوع الثالث</span><h2>تطبيقات الرؤية الحاسوبية</h2><p>وين نستخدمها؟</p>'+gal([[IC.plate,'قراءة اللوحات','كاميرا الشارع تقرأ الأرقام.'],[IC.xray,'الطب','تنبه الطبيب لمكان مشبوه في الأشعة.'],[IC.factory,'المصانع','تكتشف المنتج المعيوب على السير.'],[IC.face,'فتح الجوال','تتعرف على وجهك.']])+cards([['فتح الجوال','يقارن ملامح وجهك بالمحفوظة.'],['قراءة اللوحات','الكاميرات تقرأ أرقام لوحات السيارات.'],['الطب','تساعد في فحص صور الأشعة.'],['المصانع','تكتشف المنتج المعيوب بسرعة.'],['الترجمة بالكاميرا','توجهين الجوال على لوحة ويترجمها.'],['الرياضة','تتبع الكرة وتساعد الحكام.']]),on:useCards},
+ {d:smartCar,cam:[0,2.4,8.5],id:'car',sec:'السيارات',h:'<span class="tag">الموضوع الرابع</span><h2>السيارات الذكية</h2><p>السيارة الذكية تكرر ثلاث خطوات:</p><ul><li><b>تحس:</b> بالكاميرا والحساسات</li><li><b>تقرر:</b> بالبرنامج والذكاء الاصطناعي</li><li><b>تتحرك:</b> بالمحركات والمقود والفرامل</li></ul><div class="say">لو شافت السيارة طفل قدامها، ايش المفروض تقرر؟</div>'},
+ {d:smartCar,cam:[0,0,8.5],h:'<span class="tag">الموضوع الرابع</span><h2>حواس السيارة</h2><p>كيف تعرف اللي حولها؟</p>'+SENSE+cards([['الكاميرا','تشوف الإشارات وخطوط الطريق والمشاة.'],['الرادار','يقيس بعد وسرعة الأجسام بموجات الراديو.'],['الليدار','يرسم خريطة ثلاثية الأبعاد بالليزر.'],['الموجات الصوتية','تحس بالأشياء القريبة وقت الوقوف.'],['GPS','يحدد موقع السيارة على الخريطة.']]),on:useCards},
+ {d:smartCar,cam:[0,2.4,8.5],h:'<span class="tag">الموضوع الرابع</span><h2>عقل السيارة</h2><p>الكمبيوتر يستلم قراءات الحساسات ويقرر في أجزاء من الثانية.</p><pre>if obstacle_distance &lt; 5:\n    car.brake()\nelif light == "red":\n    car.stop()\nelse:\n    car.forward()</pre><div class="say">نقراها: لو فيه عائق قريب فرملي، وإذا الإشارة حمراء وقفي، وغير كذا امشي.</div>'},
+ {d:smartCar,cam:[0,2.4,8.5],h:'<span class="tag">الموضوع الرابع</span><h2>رحلة القرار</h2><ol><li><b>الإدراك:</b> ايش حولي؟</li><li><b>تحديد الموقع:</b> وين أنا؟</li><li><b>التوقع:</b> ايش بيسوي اللي حولي؟</li><li><b>التخطيط:</b> أي طريق آخذ؟</li><li><b>التحكم:</b> أحرك المقود والسرعة والفرامل</li></ol>'+SCENE+'<div class="say">مثال: كورة تطلع للشارع. التوقع يقول ممكن يجي وراها طفل، فتبطئ السيارة.</div>'},
+ {d:smartCar,cam:[0,0,8.5],h:'<span class="tag">الموضوع الرابع</span><h2>الفوائد والتحديات</h2><p>اختاروا بطاقة وناقشوها:</p>'+cards([['السلامة','ممكن تقلل أخطاء مثل السرحان والنعاس.'],['مساعدة الناس','تسهل التنقل لكبار السن وذوي الإعاقة.'],['الجو السيئ','الغبار والمطر يضعفون الحساسات.'],['الأمان الرقمي','لازم تنحمي من الاختراق.'],['المسؤولية','لو صار حادث، مين المسؤول؟']]),on:useCards},
+ {d:smartCar,cam:[0,0,8.5],h:'<span class="tag">الموضوع الرابع</span><h2>مستويات القيادة الذاتية</h2><p>من صفر إلى خمسة:</p>'+cards([['المستوى ٠','السائق يسوي كل شي.'],['المستوى ١','مساعدة واحدة، مثل تثبيت السرعة المتكيف.'],['المستوى ٢','تتحكم بالسرعة والمقود، والسائق لازم ينتبه طول الوقت.'],['المستوى ٣','تقود في ظروف محددة، والسائق جاهز يستلم.'],['المستوى ٤','تقود بدون سائق داخل مناطق أو ظروف محددة.'],['المستوى ٥','تقود في كل مكان وكل ظرف. ما وصلنا له.']]),on:useCards},
+ {d:sim,cam:[0,6.2,6],still:1,h:'<span class="tag">تحدي</span><h2>برمجي السيارة</h2><p>وصّلي السيارة إلى <b>العلم</b> بدون ما تصدم الصناديق.</p><div class="row" id="cmds"><button data-c="F">أمام</button><button data-c="R">لف يمين</button><button data-c="L">لف يسار</button><button data-c="B">خلف</button></div><div id="program"></div><pre id="code"></pre><div class="row"><button class="main" id="go">شغّلي</button><button id="undo">امسحي آخر أمر</button><button id="clear">من جديد</button></div><div class="say" id="say">الأوامر من منظور السيارة.</div>',on:()=>{prog=[];showProg();
+   $('#cmds').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!run&&prog.length<24){prog.push(b.dataset.c);showProg()}});
+   $('#go').onclick=()=>{if(!run)start()};
+   $('#undo').onclick=()=>{if(!run){prog.pop();showProg()}};
+   $('#clear').onclick=()=>{run=null;prog=[];if(glOK)home();showProg();say('ابدئي من أول.')}}},
+ {d:topics,cam:[0,0,8.5],sec:'الختام',h:'<span class="tag">ورشة</span><h2>صمّمي مشروعك</h2><p>كل مجموعة تختار مشكلة في المدرسة وتجاوب:</p><ol><li>ايش المشكلة؟</li><li>ايش الحساس أو الكاميرا اللي تحتاجونها؟</li><li>ايش البيانات اللي تجمعونها؟</li><li>ايش القرار اللي يتخذه النظام؟</li><li>كيف تحمون الخصوصية؟</li></ol><div class="say">أفكار: ترشيد المويه، تنظيم الزحمة عند البوابة، تذكير بإطفاء الأنوار. المدة ١٠ دقائق ثم كل مجموعة تعرض.</div>'},
+ {d:coder,cam:[0,0,8.5],h:'<span class="tag">مراجعة</span><h2>قاموس المبرمجة</h2><p>اشرحوا المصطلح قبل ما تضغطون:</p>'+cards([['الخوارزمية','خطوات مرتبة لحل مشكلة.'],['البيانات','المعلومات اللي يتعلم منها النظام.'],['النموذج','الناتج بعد التدريب، يستقبل مدخل ويعطي توقع.'],['البكسل','أصغر مربع في الصورة.'],['الحساس','قطعة تقيس شي من البيئة.'],['الكود','أوامر نكتبها للحاسب.']]),on:useCards},
+ {d:topics,cam:[0,0,8.5],h:'<h2>تحدي المعلومات</h2><div id="quiz" style="display:flex;flex-direction:column;gap:10px"></div>',on:()=>{q=0;score=0;quiz()}},
+ {d:party,cam:[0,0,8.5],h:'<h1>شكراً لكم</h1><p>أنتن مبرمجات المستقبل. أسئلتكم؟</p>'+names}
+];
+function say(t){const e=$('#say');if(e)e.innerHTML=t}
+
+let at=-1,enter=0;
+const tabs=$('#tabs'),starts=[];
+S.forEach((x,i)=>{if(x.sec){starts.push(i);const b=document.createElement('button');b.textContent=x.sec;b.onclick=()=>go(i);tabs.appendChild(b)}});
+function go(i){
+ i=Math.max(0,Math.min(S.length-1,i));if(i===at)return;at=i;
+ const s=S[i];
+ panel.innerHTML='<div class="slide">'+s.h+'</div>';panel.scrollTop=0;
+ panel.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(S.findIndex(x=>x.id===b.dataset.go)));
+ const now=starts.filter(x=>x<=i).length-1;[...tabs.children].forEach((d,j)=>d.setAttribute('aria-current',j===now));$('#count').textContent=(i+1)+' / '+S.length;
+ $('#prev').disabled=i===0;$('#next').disabled=i===S.length-1;
+ labels.textContent='';if(lab){lab.remove();lab=null}seeing=false;run=null;tick=null;rotY=0;tiltX=0;spin=!s.still;enter=calm?1:0;
+ if(glOK){if(world)scene.remove(world);world=new T.Group();scene.add(world);s.d();resize()}
+ if(s.on)s.on();
+}
+$('#next').onclick=()=>go(at+1);$('#prev').onclick=()=>go(at-1);
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowLeft'||e.key==='PageDown')go(at+1);
+ else if(e.key==='ArrowRight'||e.key==='PageUp')go(at-1);
+});
+const full=$('#full');
+if(!document.documentElement.requestFullscreen)full.hidden=true;
+full.onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p)p.catch(()=>{})};
+
+let px=0,py=0;
+stage.addEventListener('pointerdown',e=>{dragging=true;px=e.clientX;py=e.clientY;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!dragging)return;rotY+=(e.clientX-px)*.008;tiltX=Math.max(-.6,Math.min(.6,tiltX+(e.clientY-py)*.005));px=e.clientX;py=e.clientY});
+['pointerup','pointercancel'].forEach(n=>stage.addEventListener(n,()=>dragging=false));
+
+function resize(){
+ if(!glOK||at<0)return;
+ const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+ renderer.setSize(w,h,false);camera.aspect=w/h;
+ const k=Math.max(1,1.05/camera.aspect),c=S[at].cam;
+ camera.position.set(c[0]*k,c[1]*k,c[2]*k);camera.lookAt(0,0,0);camera.updateProjectionMatrix();
+}
+addEventListener('resize',resize);
+if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);
+
+let last=0,time=0;
+function loop(now){
+ const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!calm)time+=dt;
+ if(spin&&!dragging&&!calm)rotY+=dt*.22;
+ enter=Math.min(1,enter+dt*2.2);
+ world.rotation.set(tiltX,rotY,0);world.scale.setScalar(.7+.3*(1-Math.pow(1-enter,3)));
+ if(tick)tick(time,calm?0:dt);
+ step(dt);
+ renderer.render(scene,camera);
+ drawBoxes();
+ requestAnimationFrame(loop);
+}
+go(0);
+if(glOK)requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
